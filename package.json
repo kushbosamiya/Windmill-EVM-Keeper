@@ -1,0 +1,36 @@
+{
+  "name": "windmill-evm-keeper",
+  "private": true,
+  "version": "1.0.0",
+  "description": "<!-- Don't delete it --> <div name=\"readme-top\"></div>",
+  "main": "index.js",
+  "scripts": {
+    "dev:keeper": "pnpm --filter @windmill/keeper dev",
+    "dev:api": "pnpm --filter @windmill/api dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0",
+    "@types/node": "^20.10.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StabilityNexus/Windmill-EVM-Keeper.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/StabilityNexus/Windmill-EVM-Keeper/issues"
+  },
+  "homepage": "https://github.com/StabilityNexus/Windmill-EVM-Keeper#readme",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild"
+    ]
+  }
+}
