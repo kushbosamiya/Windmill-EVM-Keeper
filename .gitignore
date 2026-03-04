@@ -13,9 +13,8 @@ out/
 *.d.ts.map
 
 # ── Environment / secrets ─────────────────────────────────────────────────────
-.env
-.env.local
-.env.*.local
+.env*
+!.env.example
 # Keep .env.example — it documents required variables and is safe to commit.
 
 # ── SQLite database files (runtime data, not source) ──────────────────────────

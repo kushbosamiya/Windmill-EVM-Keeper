@@ -4,10 +4,15 @@ import { windmillRead, windmillWrite, getOrder, getPairOrderIds, priceAt } from 
 
 async function tryMatch(buyId: bigint, sellId: bigint): Promise<string | null> {
     try {
-        const tx = await (windmillWrite as any)['matchOrders'](buyId, sellId);
+        const tx = await windmillWrite.matchOrders(buyId, sellId);
         const receipt = await tx.wait();
-        return receipt.hash as string;
-    } catch {
+        if (!receipt) {
+            logger.error({ buyId: buyId.toString(), sellId: sellId.toString() }, 'matchOrders returned no receipt');
+            return null;
+        }
+        return receipt.hash;
+    } catch (err) {
+        logger.error({ buyId: buyId.toString(), sellId: sellId.toString(), err }, 'matchOrders failed');
         return null;
     }
 }

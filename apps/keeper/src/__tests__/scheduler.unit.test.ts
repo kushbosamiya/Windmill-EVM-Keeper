@@ -16,6 +16,19 @@ vi.mock('../provider', () => ({
 
 vi.mock('../windmill', () => ({
     priceAt: vi.fn(),
+    windmillRead: {
+        filters: {
+            OrderPlaced: () => ({}),
+            OrderCancelled: () => ({}),
+            OrderMatched: () => ({}),
+        },
+        queryFilter: vi.fn().mockResolvedValue([]),
+        on: vi.fn(),
+        off: vi.fn(),
+    },
+    windmillWrite: {
+        matchOrders: vi.fn(),
+    },
 }));
 
 vi.mock('@windmill/shared', () => ({

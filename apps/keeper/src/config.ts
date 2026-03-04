@@ -5,8 +5,14 @@ export const config = {
     privateKey: requireEnv('PRIVATE_KEY'),
     contractAddress: requireEnv('CONTRACT_ADDRESS'),
     pollIntervalMs: (() => {
-        const v = parseInt(process.env['POLL_INTERVAL_MS'] ?? '5000', 10);
-        if (isNaN(v) || v < 100) throw new Error('POLL_INTERVAL_MS must be a number >= 100');
-        return v;
+        const raw = process.env['POLL_INTERVAL_MS'] ?? '5000';
+        if (!/^\d+$/.test(raw)) {
+            throw new Error('POLL_INTERVAL_MS must be an integer in [100, 2147483647]');
+        }
+        const value = Number(raw);
+        if (!Number.isInteger(value) || value < 100 || value > 2_147_483_647) {
+            throw new Error('POLL_INTERVAL_MS must be an integer in [100, 2147483647]');
+        }
+        return value;
     })(),
 };

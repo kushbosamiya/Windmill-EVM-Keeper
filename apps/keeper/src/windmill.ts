@@ -1,10 +1,14 @@
-import { Contract, AbiCoder, keccak256 } from 'ethers';
+import { Contract, AbiCoder, keccak256, type ContractTransactionResponse } from 'ethers';
 import { WINDMILL_ABI, type OrderView } from '@windmill/abis';
 import { provider, signer } from './provider';
 import { config } from './config';
 
 export const windmillRead = new Contract(config.contractAddress, WINDMILL_ABI, provider);
-export const windmillWrite = new Contract(config.contractAddress, WINDMILL_ABI, signer);
+export interface WindmillWriteContract {
+    matchOrders(buyOrderId: bigint, sellOrderId: bigint): Promise<ContractTransactionResponse>;
+}
+
+export const windmillWrite = new Contract(config.contractAddress, WINDMILL_ABI, signer) as Contract & WindmillWriteContract;
 
 export async function getOrder(id: bigint): Promise<OrderView> {
     const r = await windmillRead['getOrder'](id);
